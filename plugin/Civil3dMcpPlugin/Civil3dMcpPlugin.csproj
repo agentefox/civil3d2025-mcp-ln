@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Civil3DReferencesPath Condition="'$(Civil3DReferencesPath)' == ''">..\..\C_References</Civil3DReferencesPath>
+
+    <!-- Identificación del ensamblado (visible en Propiedades > Detalles del DLL) -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyName>Civil3dMcpPlugin</AssemblyName>
+    <Product>Civil3D MCP</Product>
+    <AssemblyTitle>Civil3D MCP - plugin para Civil 3D</AssemblyTitle>
+    <Description>Plugin de Civil 3D para el servidor MCP. Versión 2 desarrollada por Ing. Leonard Natividad, basada en civil3d-mcp (MIT).</Description>
+    <Authors>Ing. Leonard Natividad</Authors>
+    <Company>Ing. Leonard Natividad</Company>
+    <Copyright>Copyright (c) 2026 Ing. Leonard Natividad. Basado en civil3d-mcp, Copyright (c) 2025 lisiting01 (MIT).</Copyright>
+    <Version>2.2.0</Version>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
+    <FileVersion>2.2.0.0</FileVersion>
+    <InformationalVersion>2.2.0</InformationalVersion>
+  </PropertyGroup>
+
+  <!-- v2.2.0: WinForms solo para el control oculto de MainThread; sin usings globales (evita ambigüedades con Autodesk). -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <!-- Roslyn scripting for code execution -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.12.0" />
+  </ItemGroup>
+
+  <!-- Civil 3D / AutoCAD references -->
+  <ItemGroup>
+    <Reference Include="accoremgd">
+      <HintPath>$(Civil3DReferencesPath)\accoremgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Acdbmgd">
+      <HintPath>$(Civil3DReferencesPath)\AcDbMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Acmgd">
+      <HintPath>$(Civil3DReferencesPath)\acmgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AecBaseMgd">
+      <HintPath>$(Civil3DReferencesPath)\AecBaseMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AeccDbMgd">
+      <HintPath>$(Civil3DReferencesPath)\AeccDbMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

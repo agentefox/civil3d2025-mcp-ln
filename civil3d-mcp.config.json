@@ -1,0 +1,45 @@
+{
+  "_comentario": "Configuración de Civil3D MCP v2 (Ing. Leonard Natividad). Edite las rutas si cambian.",
+  "acadExe": "C:\\Program Files\\Autodesk\\AutoCAD 2025\\acad.exe",
+  "acadArgs": [
+    "/ld",
+    "C:\\Program Files\\Autodesk\\AutoCAD 2025\\AecBase.dbx",
+    "/p",
+    "<<C3D_Metric>>",
+    "/product",
+    "C3D",
+    "/language",
+    "en-US"
+  ],
+  "templatePath": "D:\\STANDAR SINCO\\SINCO SAC.dwt",
+  "outputFolder": "D:\\CHUSPIC-SANTA-LUISA\\PLANOS-DISEÑO-CIVIL-HIDRAULICO\\PLANOS_DETALLES",
+  "launchWaitSeconds": 70,
+  "titleblock": {
+    "_comentario": "Se aplica a cada plano nuevo creado con civil3d_new_from_template (titleblock=false para omitirlo). Valores = estados de los bloques del membrete; si un valor no existe se usa EDITAR con texto libre.",
+    "client": "SANTA LUISA",
+    "generalRevision": "B",
+    "revisions": [
+      {
+        "row": 1,
+        "rev": "A",
+        "description": "EMITIDO PARA REVISIÓN INTERNA",
+        "drawnBy": "--",
+        "designedBy": "L. NATIVIDAD",
+        "reviewedBy": "B. TORREBLANCA",
+        "approvedBy": "A. GARCÍA"
+      },
+      {
+        "row": 2,
+        "rev": "B",
+        "description": "EMITIDO PARA REVISIÓN DEL CLIENTE",
+        "drawnBy": "--",
+        "designedBy": "L. NATIVIDAD",
+        "reviewedBy": "B. TORREBLANCA",
+        "approvedBy": "A. GARCÍA"
+      }
+    ],
+    "attributes": {
+      "NOMBRE_DEL_PROYECTO": "RECRECIMIENTO DEL DEPÓSITO DE RELAVES CHUSPIC"
+    }
+  }
+}

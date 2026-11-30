@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bundle de carga automática de Civil3D MCP v2.
+  Desarrollado por Ing. Leonard Natividad. Basado en civil3d-mcp (MIT, (c) 2025 lisiting01).
+  build.bat copia esta carpeta a %APPDATA%\Autodesk\ApplicationPlugins\Civil3dMcp.bundle
+  y Civil 3D carga el plugin al iniciar, sin NETLOAD.
+-->
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="Civil3D MCP"
+  Description="Conecta Civil 3D con asistentes de IA mediante el protocolo MCP."
+  Author="Ing. Leonard Natividad"
+  AppVersion="2.0.0"
+  ProductCode="{0F43C149-AE56-4EAF-B45A-7464ACC8E02D}"
+  UpgradeCodes="{D3491479-E8BC-4484-91D7-7B662A461A09}">
+
+  <CompanyDetails Name="Ing. Leonard Natividad" />
+
+  <Components Description="Plugin .NET">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.0" />
+    <ComponentEntry
+      AppName="Civil3dMcp"
+      Version="2.0.0"
+      ModuleName="./Contents/Civil3dMcpPlugin.dll"
+      AppDescription="Servidor JSON-RPC para el MCP de Civil 3D"
+      LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>
