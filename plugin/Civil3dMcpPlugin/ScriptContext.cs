@@ -61,7 +61,17 @@ public class ScriptContext
   {
     if (id.IsNull) return null;
     var obj = Transaction.GetObject(id, OpenMode.ForRead);
-    return obj.GetType().GetProperty("Name")?.GetValue(obj) as string;
+    switch (obj)
+    {
+      case Autodesk.Civil.DatabaseServices.Styles.StyleBase s: return s.Name;
+      case SymbolTableRecord r: return r.Name;
+    }
+    foreach (var p in obj.GetType().GetProperties())
+    {
+      if (p.Name != "Name" || p.GetIndexParameters().Length > 0 || p.GetGetMethod() == null) continue;
+      try { return p.GetValue(obj) as string; } catch { }
+    }
+    return null;
   }
 
   /// <summary>Redondeo corto para respuestas compactas.</summary>
