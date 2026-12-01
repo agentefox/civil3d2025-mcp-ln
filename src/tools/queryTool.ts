@@ -16,7 +16,7 @@ export function registerQueryTool(server: McpServer) {
   server.tool(
     "civil3d_query",
     "Execute C# code in Civil 3D in READ-ONLY mode (no changes saved). " +
-      "Available globals: Document, CivilDoc, Database, Transaction, Editor. " +
+      "Available globals: Document, CivilDoc, Database, Transaction, Editor; helpers Id(handle), Get<T>(handle, write), ModelSpace(dxf), NameOf(id), R(x,digits). Entity/Surface/FeatureLine/Label are pre-aliased (no CS0104). Return small objects to save tokens. " +
       "All Civil 3D namespaces are auto-imported. Return a value to get results as JSON. " +
       "Use this for querying data: listing objects, getting properties, analyzing surfaces, etc.",
     {

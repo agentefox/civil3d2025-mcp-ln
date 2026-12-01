@@ -8,7 +8,7 @@ namespace Civil3DMcpPlugin;
 public static class PluginInfo
 {
   public const string Name = "Civil3D MCP";
-  public const string Version = "2.2.0";
+  public const string Version = "2.3.0";
   public const string Author = "Ing. Leonard Natividad";
   public const string BasedOn = "civil3d-mcp (MIT, (c) 2025 lisiting01)";
 

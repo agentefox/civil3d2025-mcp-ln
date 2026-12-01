@@ -23,7 +23,7 @@ export function registerExecuteTool(server: McpServer) {
   server.tool(
     "civil3d_execute",
     "Execute C# code in Civil 3D with write access. The code runs inside a committed transaction. " +
-      "Available globals: Document, CivilDoc, Database, Transaction, Editor. " +
+      "Available globals: Document, CivilDoc, Database, Transaction, Editor; helpers Id(handle), Get<T>(handle, write), ModelSpace(dxf), NameOf(id), R(x,digits). Entity/Surface/FeatureLine/Label are pre-aliased (no CS0104). Return small objects to save tokens. " +
       "All Civil 3D namespaces are auto-imported. Return a value to get results back as JSON. " +
       "Use this for operations that MODIFY the drawing (create, edit, delete objects).",
     {

@@ -18,6 +18,12 @@ public static class RoslynExecutor
   /// <summary>Max script execution time (default 120 seconds).</summary>
   public static TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(120);
 
+  private const string Prelude =
+    "using Entity = Autodesk.AutoCAD.DatabaseServices.Entity; " +
+    "using Surface = Autodesk.Civil.DatabaseServices.Surface; " +
+    "using FeatureLine = Autodesk.Civil.DatabaseServices.FeatureLine; " +
+    "using Label = Autodesk.Civil.DatabaseServices.Label;\n#line 1\n";
+
   /// <summary>
   /// Build ScriptOptions with all necessary references and imports.
   /// </summary>
@@ -63,6 +69,13 @@ public static class RoslynExecutor
   {
     // Validate with sandbox
     ScriptSandbox.Validate(code);
+
+    // Alias para nombres ambiguos entre AutoCAD y Civil 3D (evita errores CS0104
+    // como 'Entity' o 'Surface'). #line 1 mantiene la numeracion de lineas del codigo enviado.
+    if (!code.Contains("using Entity =") && !code.Contains("using Surface ="))
+    {
+      code = Prelude + code;
+    }
 
     var options = BuildOptions();
     var codeHash = code.GetHashCode();

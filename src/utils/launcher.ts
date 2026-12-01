@@ -26,6 +26,34 @@ export function acadRunning(): boolean {
   }
 }
 
+/** Procesos acad.exe con indicacion de si tienen ventana (los que no, suelen ser zombis). */
+export function acadProcesses(): { pid: number; hasWindow: boolean }[] {
+  try {
+    const out = execSync(
+      "powershell -NoProfile -Command \"Get-Process acad -ErrorAction SilentlyContinue | ForEach-Object { [string]$_.Id + ';' + [string]$_.MainWindowHandle }\"",
+      { encoding: "utf8", timeout: 15000 },
+    );
+    return out.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+      const [pid, h] = l.split(";");
+      return { pid: Number(pid), hasWindow: h !== "0" };
+    }).filter((p) => Number.isFinite(p.pid));
+  } catch {
+    return [];
+  }
+}
+
+/** v2.3: cierra acad.exe sin ventana que bloquean el puerto. Devuelve los PID que no se pudieron cerrar. */
+export async function killZombieAcad(): Promise<number[]> {
+  const zombies = acadProcesses().filter((p) => !p.hasWindow);
+  for (const z of zombies) {
+    try { execSync(`taskkill /F /T /PID ${z.pid}`, { stdio: "ignore", timeout: 15000 }); } catch { /* se informa abajo */ }
+  }
+  if (zombies.length) await sleep(3000);
+  const left = acadProcesses().filter((p) => !p.hasWindow).map((p) => p.pid);
+  if (zombies.length) log.warn("Zombie acad.exe", { found: zombies.map((z) => z.pid), left });
+  return left;
+}
+
 export type EnsureResult = {
   status: "ready" | "starting" | "plugin_not_responding" | "error";
   launched?: boolean;
@@ -57,6 +85,20 @@ export async function ensureCivil(file?: string, useTemplate = true): Promise<En
 
   if (acadRunning()) {
     if (Date.now() - launchedAt < 10 * 60 * 1000) return waitPlugin(false);
+    // v2.3: si todos los acad.exe estan sin ventana (zombis), se cierran y se inicia uno nuevo.
+    const procs = acadProcesses();
+    if (procs.length > 0 && procs.every((p) => !p.hasWindow)) {
+      const left = await killZombieAcad();
+      if (left.length) {
+        return {
+          status: "plugin_not_responding",
+          message:
+            `Hay acad.exe colgados sin ventana (PID ${left.join(", ")}) que Windows no deja cerrar. ` +
+            "Reinicie la PC o finalícelos como administrador en el Administrador de tareas (Detalles).",
+        };
+      }
+      return ensureCivil(file, useTemplate);
+    }
     return {
       status: "plugin_not_responding",
       message:

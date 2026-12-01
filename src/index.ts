@@ -7,7 +7,7 @@ const log = createLogger("MCP");
 
 const server = new McpServer({
   name: "civil3d-mcp",
-  version: "2.2.0", // v2: Ing. Leonard Natividad
+  version: "2.3.0", // v2: Ing. Leonard Natividad
 });
 
 async function main() {
