@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GRILLA SINCO v1.1.0 - Ing. Leonard Natividad - SINCO Geotechnical S.A.C.
+  INSTALAR.bat copia esta carpeta a %APPDATA%\Autodesk\ApplicationPlugins\GrillaSinco.bundle
+  y Civil 3D 2025 la carga al iniciar, sin NETLOAD.
+-->
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="GRILLA SINCO"
+  Description="Grilla de coordenadas SINCO (comandos GRILLA y GRILLABORRAR)."
+  Author="Ing. Leonard Natividad"
+  AppVersion="1.1.0"
+  ProductCode="{B01F4E71-90D7-4424-A50C-E4B77A89BD8D}"
+  UpgradeCodes="{BF9DDEFE-0624-408D-8922-B5BD41D5551B}">
+
+  <CompanyDetails Name="SINCO Geotechnical S.A.C." />
+
+  <Components Description="Plugin .NET">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.0" />
+    <ComponentEntry
+      AppName="GrillaSinco"
+      Version="1.1.0"
+      ModuleName="./Contents/GrillaSinco_v1.dll"
+      AppDescription="Grilla de coordenadas SINCO"
+      LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>

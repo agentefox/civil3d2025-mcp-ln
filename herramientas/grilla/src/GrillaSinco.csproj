@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compilar: dotnet build -c Release  (requiere las DLL de Civil 3D 2025 en C_References) -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>GrillaSinco</AssemblyName>
+    <Version>1.1.0</Version>
+    <Authors>Ing. Leonard Natividad</Authors>
+    <Company>SINCO Geotechnical S.A.C.</Company>
+    <Civil3DReferencesPath Condition="'$(Civil3DReferencesPath)' == ''">D:\MCP\civil3d2025-mcp-ln\C_References</Civil3DReferencesPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="accoremgd"><HintPath>$(Civil3DReferencesPath)\accoremgd.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="AcDbMgd"><HintPath>$(Civil3DReferencesPath)\AcDbMgd.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="acmgd"><HintPath>$(Civil3DReferencesPath)\acmgd.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="AecBaseMgd"><HintPath>$(Civil3DReferencesPath)\AecBaseMgd.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="AeccDbMgd"><HintPath>$(Civil3DReferencesPath)\AeccDbMgd.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+</Project>

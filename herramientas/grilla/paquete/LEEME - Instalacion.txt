@@ -1,0 +1,42 @@
+﻿GRILLA SINCO v1.1.0 - Grilla de coordenadas para Civil 3D 2025
+Ing. Leonard Natividad - SINCO Geotechnical S.A.C. - 2026
+Idea original: GRILLA (VBA) de Walter Huatuco Lopez, Peru 2017.
+
+QUÉ HACE
+  Dibuja en el espacio modelo la grilla de coordenadas UTM del viewport que elijas
+  (rectangular o con recorte), con etiquetas Civil 3D "8'907,000 N" / "277,500 E"
+  según la plantilla SINCO. Borra grillas antiguas del área y deja cada grilla en su capa.
+  Comandos: GRILLA (ventana) y GRILLABORRAR.
+
+REQUISITOS
+  - Autodesk Civil 3D 2025, con la misma actualización que la PC donde se compiló.
+  - Windows de 64 bits.
+
+INSTALACIÓN
+  1. Descomprime la carpeta Grilla-SINCO en cualquier lugar (no la ejecutes dentro del .zip).
+  2. Cierra Civil 3D.
+  3. Doble clic en INSTALAR.bat. El instalador:
+       - copia la herramienta a %APPDATA%\Autodesk\ApplicationPlugins\GrillaSinco.bundle,
+         para que Civil 3D la cargue sola al iniciar (sin NETLOAD);
+       - desbloquea los archivos;
+       - usa la plantilla D:\STANDAR SINCO\SINCO SAC.dwt si ya existe; si no, instala la
+         plantilla que viene en el paquete.
+  4. Abre Civil 3D 2025 con el acceso "Civil 3D 2025 Metric".
+  5. Si aparece un aviso de seguridad por GrillaSinco_v1.dll, elige "Cargar siempre".
+  6. Escribe GRILLA. El título de la ventana debe decir v1.1.0.
+
+USO RÁPIDO
+  - Grilla en Layout: Seleccionar viewport > elegir el viewport > Dibujar.
+    El intervalo por defecto es 10 cm de papel (a 1:15000 = 1500 m).
+  - Grilla en Model: dos esquinas o un objeto cerrado, con intervalo en metros.
+  - Para borrar una grilla: GRILLABORRAR y elegir una de sus líneas o etiquetas.
+
+SI ALGO FALLA
+  - "No se reconoce el comando GRILLA": revisa que exista
+    %APPDATA%\Autodesk\ApplicationPlugins\GrillaSinco.bundle y reinicia Civil 3D.
+  - Error al cargar el DLL: la versión o actualización de Civil 3D es distinta.
+  - Las etiquetas salen con rumbo y distancia: el dibujo no acepta los estilos de la plantilla
+    (dibujo dañado). La herramienta avisa; rehaz el plano desde SINCO SAC.dwt.
+
+DESINSTALAR
+  Doble clic en DESINSTALAR.bat (con Civil 3D cerrado).
