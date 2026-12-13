@@ -7,6 +7,13 @@ import { createLogger } from "./logger.js";
 const log = createLogger("Launcher");
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let launchedAt = 0;
+let quitAt = 0;
+
+/** v2.4: civil3d_quit avisa aqui para que el siguiente civil3d_launch no quede esperando a un acad.exe que se esta cerrando. */
+export function markQuit(): void {
+  quitAt = Date.now();
+  launchedAt = 0;
+}
 
 /** Ping rápido al plugin (no toca el hilo principal de Civil 3D). */
 export async function pluginAlive(timeoutMs = 3000): Promise<any | null> {
@@ -84,6 +91,25 @@ export async function ensureCivil(file?: string, useTemplate = true): Promise<En
   };
 
   if (acadRunning()) {
+    // v2.4: despues de civil3d_quit, esperar hasta 45 s a que acad.exe termine; si sigue (cierre colgado,
+    // a veces con una ventana oculta), finalizarlo: los dibujos ya se guardaron o descartaron en el quit.
+    if (quitAt && Date.now() - quitAt < 15 * 60 * 1000) {
+      for (let i = 0; i < 30 && acadRunning(); i++) await sleep(1500);
+      if (acadRunning()) {
+        for (const p of acadProcesses()) {
+          try { execSync(`taskkill /F /T /PID ${p.pid}`, { stdio: "ignore", timeout: 15000 }); } catch { /* se informa abajo */ }
+        }
+        await sleep(3000);
+      }
+      quitAt = 0;
+      if (acadRunning()) {
+        return {
+          status: "plugin_not_responding",
+          message: "Civil 3D no termino de cerrarse y Windows no deja finalizarlo. Finalice acad.exe en el Administrador de tareas (Detalles) o reinicie la PC.",
+        };
+      }
+      return ensureCivil(file, useTemplate);
+    }
     if (Date.now() - launchedAt < 10 * 60 * 1000) return waitPlugin(false);
     // v2.3: si todos los acad.exe estan sin ventana (zombis), se cierran y se inicia uno nuevo.
     const procs = acadProcesses();

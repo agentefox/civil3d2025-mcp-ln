@@ -5,7 +5,7 @@ import { createLogger } from "../utils/logger.js";
 import * as fs from "fs";
 import * as path from "path";
 import { getConfig } from "../utils/config.js";
-import { ensureCivil } from "../utils/launcher.js";
+import { ensureCivil, markQuit } from "../utils/launcher.js";
 import { revisionRowSchema } from "./titleblockTools.js";
 
 const log = createLogger("DocumentTools");
@@ -180,6 +180,10 @@ export function registerDocumentTools(server: McpServer) {
       save: z.boolean().optional().describe("Guardar los dibujos con cambios antes de cerrar."),
       force: z.boolean().optional().describe("Cerrar descartando los cambios."),
     },
-    async (args) => call("quitApplication", { save: args.save ?? false, force: args.force ?? false }, 300000)
+    async (args) => {
+      const r = await call("quitApplication", { save: args.save ?? false, force: args.force ?? false }, 300000);
+      if (!(r as any)?.isError) markQuit();
+      return r;
+    }
   );
 }
