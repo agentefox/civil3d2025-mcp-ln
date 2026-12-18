@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { withApplicationConnection } from "../utils/ConnectionManager.js";
 import { createLogger } from "../utils/logger.js";
+import { compact } from "../utils/compact.js";
 
 const log = createLogger("ExecuteTool");
 
@@ -23,7 +24,7 @@ export function registerExecuteTool(server: McpServer) {
   server.tool(
     "civil3d_execute",
     "Execute C# code in Civil 3D with write access. The code runs inside a committed transaction. " +
-      "Available globals: Document, CivilDoc, Database, Transaction, Editor; helpers Id(handle), Get<T>(handle, write), ModelSpace(dxf), NameOf(id), R(x,digits). Entity/Surface/FeatureLine/Label are pre-aliased (no CS0104). Return small objects to save tokens. " +
+      "Available globals: Document, CivilDoc, Database, Transaction, Editor; helpers Id(h), H(id), Get<T>(h,write), ModelSpace(dxf), Space(layout,write), Layouts(), Ents(layout,dxf,layer), Layer(name,aci,lt), Add(ent,layer,layout)->handle, Pl(xy[],closed), Del(handles), NameOf(id), R(x,d). Entity/Surface/FeatureLine/Label/DBObject/Exception/Color pre-aliased; Autodesk.AutoCAD.Colors imported. Do many objects per call (batch) and return only counts/handles: output is compact JSON, cut at 40k chars. " +
       "All Civil 3D namespaces are auto-imported. Return a value to get results back as JSON. " +
       "Use this for operations that MODIFY the drawing (create, edit, delete objects).",
     {
@@ -55,7 +56,7 @@ export function registerExecuteTool(server: McpServer) {
           content: [
             {
               type: "text" as const,
-              text: JSON.stringify(result, null, 2),
+              text: compact(result),
             },
           ],
         };

@@ -4,6 +4,7 @@ import * as fs from "fs";
 import { withApplicationConnection } from "../utils/ConnectionManager.js";
 import { ensureCivil } from "../utils/launcher.js";
 import { createLogger } from "../utils/logger.js";
+import { compact } from "../utils/compact.js";
 
 const log = createLogger("WorkflowTools");
 
@@ -20,7 +21,7 @@ const log = createLogger("WorkflowTools");
 type ToolResult = { content: any[]; isError?: boolean };
 
 function text(obj: unknown): ToolResult {
-  return { content: [{ type: "text" as const, text: typeof obj === "string" ? obj : JSON.stringify(obj, null, 2) }] };
+  return { content: [{ type: "text" as const, text: typeof obj === "string" ? obj : compact(obj) }] };
 }
 function fail(method: string, error: unknown): ToolResult {
   const message = error instanceof Error ? error.message : String(error);
@@ -104,11 +105,11 @@ export function registerWorkflowTools(server: McpServer) {
     {
       layout: z.string().optional().describe("Layout a imprimir (por defecto el actual). 'Model' para el espacio modelo."),
       window: z.array(z.number()).length(4).optional().describe("Ventana [x0, y0, x1, y1] a imprimir (opcional)."),
-      minWidth: z.number().int().optional().describe("Ancho mínimo de la imagen en píxeles (por defecto 1600)."),
+      minWidth: z.number().int().optional().describe("Ancho mínimo en píxeles (por defecto 1280; usa 1600-2400 solo para leer textos pequeños, o una window para acercar)."),
     },
     async (args) => {
       try {
-        const r: any = await rpc("renderPng", { layout: args.layout, window: args.window, minWidth: args.minWidth ?? 1600 }, 300000);
+        const r: any = await rpc("renderPng", { layout: args.layout, window: args.window, minWidth: args.minWidth ?? 1280 }, 300000);
         const data = fs.readFileSync(r.path).toString("base64");
         return {
           content: [

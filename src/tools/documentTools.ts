@@ -7,6 +7,7 @@ import * as path from "path";
 import { getConfig } from "../utils/config.js";
 import { ensureCivil, markQuit } from "../utils/launcher.js";
 import { revisionRowSchema } from "./titleblockTools.js";
+import { compact } from "../utils/compact.js";
 
 const log = createLogger("DocumentTools");
 
@@ -26,7 +27,7 @@ async function call(
       await client.sendCommand(method, params, timeoutMs)
     );
     return {
-      content: [{ type: "text" as const, text: JSON.stringify(result, null, 2) }],
+      content: [{ type: "text" as const, text: compact(result) }],
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -95,7 +96,7 @@ export function registerDocumentTools(server: McpServer) {
       let civil = await ensureCivil(target);
       for (let i = 0; i < 3 && civil.status === "starting"; i++) civil = await ensureCivil(target);
       if (civil.status !== "ready") {
-        return { content: [{ type: "text" as const, text: JSON.stringify({ created: target, civil }, null, 2) }], isError: true };
+        return { content: [{ type: "text" as const, text: compact({ created: target, civil }) }], isError: true };
       }
       if (civil.launched) {
         // Civil 3D se inició con el archivo: esperar a que termine de abrirlo antes de pedirlo.

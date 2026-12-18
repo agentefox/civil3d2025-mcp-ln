@@ -18,11 +18,26 @@ public static class RoslynExecutor
   /// <summary>Max script execution time (default 120 seconds).</summary>
   public static TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(120);
 
-  private const string Prelude =
-    "using Entity = Autodesk.AutoCAD.DatabaseServices.Entity; " +
-    "using Surface = Autodesk.Civil.DatabaseServices.Surface; " +
-    "using FeatureLine = Autodesk.Civil.DatabaseServices.FeatureLine; " +
-    "using Label = Autodesk.Civil.DatabaseServices.Label;\n#line 1\n";
+  // Alias para nombres ambiguos entre AutoCAD, Civil 3D y System (CS0104/CS0122 frecuentes
+  // en el uso real: Entity, Surface, DBObject, Exception, Color). Se omite el que el script ya declare.
+  private static readonly (string Name, string Target)[] Aliases =
+  {
+    ("Entity", "Autodesk.AutoCAD.DatabaseServices.Entity"),
+    ("Surface", "Autodesk.Civil.DatabaseServices.Surface"),
+    ("FeatureLine", "Autodesk.Civil.DatabaseServices.FeatureLine"),
+    ("Label", "Autodesk.Civil.DatabaseServices.Label"),
+    ("DBObject", "Autodesk.AutoCAD.DatabaseServices.DBObject"),
+    ("Exception", "System.Exception"),
+    ("Color", "Autodesk.AutoCAD.Colors.Color"),
+  };
+
+  private static string BuildPrelude(string code)
+  {
+    var sb = new System.Text.StringBuilder();
+    foreach (var (name, target) in Aliases)
+      if (!code.Contains("using " + name + " =")) sb.Append("using ").Append(name).Append(" = ").Append(target).Append("; ");
+    return sb.Length == 0 ? "" : sb.Append("\n#line 1\n").ToString();
+  }
 
   /// <summary>
   /// Build ScriptOptions with all necessary references and imports.
@@ -47,6 +62,7 @@ public static class RoslynExecutor
         "Autodesk.AutoCAD.DatabaseServices",
         "Autodesk.AutoCAD.EditorInput",
         "Autodesk.AutoCAD.Geometry",
+        "Autodesk.AutoCAD.Colors",
         "Autodesk.AutoCAD.Runtime",
         // Civil 3D
         "Autodesk.Civil",
@@ -72,10 +88,7 @@ public static class RoslynExecutor
 
     // Alias para nombres ambiguos entre AutoCAD y Civil 3D (evita errores CS0104
     // como 'Entity' o 'Surface'). #line 1 mantiene la numeracion de lineas del codigo enviado.
-    if (!code.Contains("using Entity =") && !code.Contains("using Surface ="))
-    {
-      code = Prelude + code;
-    }
+    code = BuildPrelude(code) + code;
 
     var options = BuildOptions();
     var codeHash = code.GetHashCode();

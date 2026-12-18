@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { withApplicationConnection } from "../utils/ConnectionManager.js";
 import { createLogger } from "../utils/logger.js";
+import { compact } from "../utils/compact.js";
 
 const log = createLogger("TitleBlockTools");
 
@@ -18,7 +19,7 @@ type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean
 async function call(method: string, params: Record<string, unknown>, timeoutMs = 120000): Promise<ToolResult> {
   try {
     const result = await withApplicationConnection(async (client) => client.sendCommand(method, params, timeoutMs));
-    return { content: [{ type: "text" as const, text: JSON.stringify(result, null, 2) }] };
+    return { content: [{ type: "text" as const, text: compact(result) }] };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     log.error(`${method} failed`, { error: message });

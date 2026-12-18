@@ -39,3 +39,7 @@ Síntoma de dibujo dañado: Import Styles, pegar etiquetas o `ExportTo` no traen
 5. `sinco_grilla(layouts)` — grilla en el modelo con etiquetas COORDENADA NORTE/ESTE; borra grillas antiguas y
    grupos huérfanos.
 6. `civil3d_render(layout, window=[0,0,840,594])` (sin ventana el render puede salir en blanco) y `civil3d_save`.
+
+## Recetas de consulta (v2.5, 18/12/2026)
+- `inventario_rapido` — layouts con viewports y escalas, conteo tipo|capa, superficies y alineamientos. Primera llamada de toda tarea.
+- `areas_capas` — áreas por capa (polilíneas cerradas, hatch, regiones), total y los N mayores con handle; `factor` 0.0001 para ha.

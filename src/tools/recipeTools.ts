@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 import { withApplicationConnection } from "../utils/ConnectionManager.js";
 import { getConfig } from "../utils/config.js";
 import { createLogger } from "../utils/logger.js";
+import { compact } from "../utils/compact.js";
 
 const log = createLogger("RecipeTools");
 
@@ -84,7 +85,7 @@ export function registerRecipeTools(server: McpServer) {
           ? fs.readdirSync(RECIPES_DIR).filter((f) => f.endsWith(".csx")).map((f) => load(f)!).filter(Boolean)
           : [];
         const out = list.map((r) => ({ name: r.name, write: r.write, description: r.description, params: r.params.map((p) => `${p.name} (${p.type}${p.def ? ", def " + p.def : ""}): ${p.desc}`) }));
-        return { content: [{ type: "text" as const, text: JSON.stringify({ folder: RECIPES_DIR, recipes: out }, null, 2) }] };
+        return { content: [{ type: "text" as const, text: compact({ folder: RECIPES_DIR, recipes: out }) }] };
       } catch (e) {
         return { content: [{ type: "text" as const, text: `civil3d_recipes failed: ${e instanceof Error ? e.message : String(e)}` }], isError: true };
       }
@@ -115,7 +116,7 @@ export function registerRecipeTools(server: McpServer) {
         const result = await withApplicationConnection(async (client) =>
           client.sendCommand("executeCode", { code, readOnly: !r.write, description: `receta ${r.name}` }, (args.timeout_s ?? 300) * 1000)
         );
-        return { content: [{ type: "text" as const, text: JSON.stringify(result, null, 2) }] };
+        return { content: [{ type: "text" as const, text: compact(result) }] };
       } catch (e) {
         const message = e instanceof Error ? e.message : String(e);
         log.error("Recipe failed", { error: message });

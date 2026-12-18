@@ -4,6 +4,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { createLogger } from "../utils/logger.js";
 import { fileURLToPath } from "url";
+import { compact } from "../utils/compact.js";
 
 const log = createLogger("SkillsTool");
 
@@ -167,7 +168,7 @@ export function registerSkillsTool(server: McpServer) {
               content: [
                 {
                   type: "text" as const,
-                  text: JSON.stringify({ count: summary.length, skills: summary }, null, 2),
+                  text: compact({ count: summary.length, skills: summary }),
                 },
               ],
             };
@@ -192,7 +193,7 @@ export function registerSkillsTool(server: McpServer) {
               content: [
                 {
                   type: "text" as const,
-                  text: JSON.stringify({ count: results.length, results }, null, 2),
+                  text: compact({ count: results.length, results }),
                 },
               ],
             };
