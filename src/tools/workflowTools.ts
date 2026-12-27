@@ -101,7 +101,8 @@ export function registerWorkflowTools(server: McpServer) {
   server.tool(
     "civil3d_render",
     "Genera una imagen PNG del layout (completo) o de una ventana [x0,y0,x1,y1] en coordenadas del layout o del modelo, " +
-      "imprimiendo con 'PublishToWeb PNG.pc3', y la devuelve para revisión visual. No usa capturas de pantalla.",
+      "imprimiendo con 'PublishToWeb PNG.pc3', y la devuelve para revisión visual. No usa capturas de pantalla. " +
+      "Un layout de papel sin window puede salir en blanco: pasar window del papel en mm (A3: [0,0,420,297]).",
     {
       layout: z.string().optional().describe("Layout a imprimir (por defecto el actual). 'Model' para el espacio modelo."),
       window: z.array(z.number()).length(4).optional().describe("Ventana [x0, y0, x1, y1] a imprimir (opcional)."),

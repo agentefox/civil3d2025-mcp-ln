@@ -11,9 +11,26 @@ function round(_k: string, v: unknown) {
   return typeof v === "number" && !Number.isInteger(v) ? Math.round(v * 10000) / 10000 : v;
 }
 
+// v2.6: quita de los objetos los campos null, "", [] y {} (los elementos de los arreglos se conservan).
+function prune(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(prune);
+  if (v && typeof v === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+      const c = prune(x);
+      if (c === null || c === undefined || c === "") continue;
+      if (Array.isArray(c) && c.length === 0) continue;
+      if (typeof c === "object" && !Array.isArray(c) && Object.keys(c as object).length === 0) continue;
+      out[k] = c;
+    }
+    return out;
+  }
+  return v;
+}
+
 export function compact(obj: unknown): string {
   if (typeof obj === "string") return obj;
-  let s = COMPACT ? JSON.stringify(obj, round) : JSON.stringify(obj, null, 2);
+  let s = COMPACT ? JSON.stringify(prune(obj), round) : JSON.stringify(obj, null, 2);
   if (s === undefined) s = "null";
   if (MAX_CHARS > 0 && s.length > MAX_CHARS) {
     s = s.slice(0, MAX_CHARS) +

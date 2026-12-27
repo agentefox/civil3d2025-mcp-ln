@@ -1,6 +1,6 @@
-﻿{
+{
   "name": "civil3d-mcp",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Servidor MCP para Autodesk Civil 3D. Version 2 desarrollada por Ing. Leonard Natividad, basada en civil3d-mcp (MIT).",
   "main": "index.js",
   "type": "module",
